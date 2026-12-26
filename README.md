@@ -30,7 +30,8 @@ begin_checkout. Checking order cut it to 4,729.
 - [x] Data exploration (sql/01 to 04)
 - [x] Ordered funnel (sql/05)
 - [x] Purchase data quality check (sql/06)
-- [ ] Funnel by device and traffic source
+- [x] Funnel by device (sql/07)
+- [ ] Funnel by traffic source
 - [ ] Retention cohorts
-- [ ] Significance test
+- [x] Significance test (notebooks/device_significance.ipynb)
 - [ ] Dashboard and recommendations
