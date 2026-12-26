@@ -9,7 +9,12 @@ The biggest drop was between viewing an item and adding it to the cart (79.5% le
 Google Merchandise Store GA4 sample (BigQuery public dataset),
 1 Nov 2020 to 31 Jan 2021, 270,154 users, 4.3M events.
 
-## Funnel (unique users, steps in order)
+## Questions
+1. Where do users drop off between viewing a product and buying?
+2. Do users come back (weekly retention)?
+3. Does mobile convert differently from desktop?
+
+## 1. Funnel (unique users, steps in order)
 
 | Step | Users | % of previous step | % of all viewers |
 |---|---|---|---|
@@ -21,23 +26,33 @@ Google Merchandise Store GA4 sample (BigQuery public dataset),
 Note: counting users without checking the order of steps gave 9,715 users at
 begin_checkout. Checking order cut it to 4,729.
 
-## Questions
-1. Where do users drop off between viewing a product and buying?
-2. Do users come back (weekly retention)?
-3. Does mobile convert differently from desktop?
-
-## Progress
-- [x] Data exploration (sql/01 to 04)
-- [x] Ordered funnel (sql/05)
-- [x] Purchase data quality check (sql/06)
-- [x] Funnel by device (sql/07)
-- [ ] Funnel by traffic source
-## Retention
+## 2. Retention
 ![Retention heatmap](images/retention_heatmap.png)
 
 Most new users do not come back: pooled week-1 retention is **3.8%**
 (2.4% to 6.2% depending on the cohort), and by week 4 it is around 1% or lower.
 Cohorts from mid-December had the lowest week-1 retention and it recovered
 in January. The reason is not known from this data.
-- [x] Significance test (notebooks/device_significance.ipynb)
+
+## 3. Mobile vs desktop
+
+| Device | Viewed | Purchased | View to purchase |
+|---|---|---|---|
+| desktop | 35,697 | 1,494 | 4.19% |
+| mobile | 24,160 | 1,084 | 4.49% |
+
+Chi-square test: chi2 = 3.18, p = 0.0746. The difference is not significant at
+the 0.05 level, so it could be chance. This is not a true A/B test: users
+chose their own device, they were not randomly assigned.
+
+## Progress
+- [x] Data exploration (sql/01 to 04)
+- [x] Ordered funnel (sql/05)
+- [x] Purchase data quality check (sql/06)
+- [x] Funnel by device (sql/07)
+- [x] Retention cohorts (sql/08, retention_cohorts.ipynb)
+- [x] Significance test (device_significance.ipynb)
+- [ ] Funnel by traffic source
 - [ ] Dashboard and recommendations
+
+More details and data problems found: see [data_notes.md](data_notes.md).
