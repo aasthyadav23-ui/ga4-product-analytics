@@ -32,6 +32,12 @@ begin_checkout. Checking order cut it to 4,729.
 - [x] Purchase data quality check (sql/06)
 - [x] Funnel by device (sql/07)
 - [ ] Funnel by traffic source
-- [ ] Retention cohorts
+## Retention
+![Retention heatmap](images/retention_heatmap.png)
+
+Most new users do not come back: pooled week-1 retention is **3.8%**
+(2.4% to 6.2% depending on the cohort), and by week 4 it is around 1% or lower.
+Cohorts from mid-December had the lowest week-1 retention and it recovered
+in January. The reason is not known from this data.
 - [x] Significance test (notebooks/device_significance.ipynb)
 - [ ] Dashboard and recommendations
