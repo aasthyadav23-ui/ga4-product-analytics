@@ -29,7 +29,7 @@ begin_checkout. Checking order cut it to 4,729.
 ## Progress
 - [x] Data exploration (sql/01 to 04)
 - [x] Ordered funnel (sql/05)
-- [ ] Purchase data quality check
+- [x] Purchase data quality check (sql/06)
 - [ ] Funnel by device and traffic source
 - [ ] Retention cohorts
 - [ ] Significance test
