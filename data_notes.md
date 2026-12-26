@@ -36,6 +36,24 @@ Running notes on what I found while exploring the data. Updated as I go.
 - Tablet is too small to compare, so I compare desktop vs mobile only.
 - In the device funnel each user is assigned the device of their first event.
 
+## Funnel by device (first device per user, steps in order)
+| Device | Viewed | Carted | Checkout | Purchased | View to purchase |
+|---|---|---|---|---|---|
+| desktop | 35,697 | 7,259 | 2,724 | 1,494 | 4.2% |
+| mobile | 24,160 | 5,007 | 1,905 | 1,084 | 4.5% |
+
+- Step rates are almost the same on both devices (view to cart: 20.3% vs 20.7%,
+  cart to checkout: 37.5% vs 38.0%, checkout to purchase: 54.8% vs 56.9%).
+- So the big drop at view_item to add_to_cart is not a mobile-only problem.
+- 1,395 viewers are not in this table (tablet or other device).
+
+## Significance test (desktop vs mobile)
+- Desktop 4.19% vs mobile 4.49% view-to-purchase conversion
+- Chi-square test: chi2 = 3.18, p = 0.0746 (not significant at 0.05)
+- Conclusion: the difference could be chance. I cannot say mobile converts better.
+- This is not a true A/B test: users chose their own device, they were not
+  randomly assigned. The test shows if a difference exists, not why.
+
 ## Purchase data quality
 - 5,692 purchase events, but only 4,451 distinct real order IDs
 - 906 events (16%) have no real transaction ID ((not set) 883, null 23)
@@ -52,3 +70,6 @@ Running notes on what I found while exploring the data. Updated as I go.
 - Only 3 months of data, so long-term retention cannot be measured.
 - Data is obfuscated, a sample of the real store.
 - Traffic source is the user's first source, not per session.
+-  Desktop vs mobile is an observational comparison, not an experiment.
+- Each user is counted under the device of their first event, so users who
+  switch devices are counted only once.
