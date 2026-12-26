@@ -54,6 +54,18 @@ Running notes on what I found while exploring the data. Updated as I go.
 - This is not a true A/B test: users chose their own device, they were not
   randomly assigned. The test shows if a difference exists, not why.
 
+## Retention (new users, weekly cohorts)
+- Cohort = week of a user's first_visit event. Retention = share of the
+  cohort active again in later weeks.
+- Pooled average week-1 retention: 3.8%.
+- Week-1 retention by cohort ranges from 2.4% to 6.2%.
+- By week 4 retention is around 1% or lower for most cohorts, then flat.
+- Week-1 retention dipped in mid-December cohorts (2.4% to 2.8%) and
+  recovered in January (3.2% to 4.0%). Cause not known yet.
+- First cohort (2020-10-26) is partial: data starts on 1 Nov.
+- The last cohort (2021-01-25) has no week-1 data because the dataset
+  ends on 31 Jan. Empty cells mean missing time, not zero retention.
+
 ## Purchase data quality
 - 5,692 purchase events, but only 4,451 distinct real order IDs
 - 906 events (16%) have no real transaction ID ((not set) 883, null 23)
@@ -65,6 +77,7 @@ Running notes on what I found while exploring the data. Updated as I go.
 - 4,419 users have a purchase event, but only 2,637 pass the ordered funnel.
   Why? Possible reasons: missing view_item or begin_checkout events,
   or events recorded in a different order. To investigate.
+- Does conversion differ by traffic source? (Query 9, in progress)
 
 ## Limitations
 - Only 3 months of data, so long-term retention cannot be measured.
@@ -73,3 +86,5 @@ Running notes on what I found while exploring the data. Updated as I go.
 -  Desktop vs mobile is an observational comparison, not an experiment.
 - Each user is counted under the device of their first event, so users who
   switch devices are counted only once.
+- Retention is measured for new users only (those with a first_visit event),
+  and the latest cohorts have fewer weeks of data.
